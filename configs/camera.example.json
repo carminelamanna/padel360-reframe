@@ -1,0 +1,22 @@
+{
+ "tilt": -5,
+ "roll": 184,
+ "yaw0": -115,
+ "pitch0": -75,
+ "candidate_view": [0, -10, 170],
+ "director": {
+  "center": {"yaw": 0.0, "pitch": -11.0, "hfov": 90.0},
+  "min_hfov": 65.0,
+  "max_hfov": 110.0,
+  "wide_hfov": 110.0,
+  "margin": 15.0,
+  "zoom_hfov": 50.0,
+  "tight_pitch": -7.0,
+  "yaw_max": 100.0,
+  "edge": 110.0,
+  "smooth": 0.2,
+  "max_speed": 400.0,
+  "lookahead": 0.7,
+  "lookbehind": 0.3
+ }
+}

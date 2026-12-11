@@ -1,0 +1,7 @@
+numpy>=2.0
+opencv-python-headless>=4.10
+torch>=2.4
+ultralytics>=8.3        # YOLO person detector (AGPL-3.0)
+transformers>=4.45      # AST audio classifier
+librosa>=0.10
+mlx-whisper>=0.4        # Apple Silicon only: transcription and marker word search

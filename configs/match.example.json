@@ -1,0 +1,5 @@
+{
+ "source_dir": "/Volumes/SD/DCIM/Camera01",
+ "videos": ["VID_20261205_175801_00_001", "VID_20261205_182803_00_002", "VID_20261205_185802_00_003"],
+ "minutes_per_file": 30
+}

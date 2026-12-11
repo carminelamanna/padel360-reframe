@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# media and heavy data: never in the repository
+*.insv
+*.lrv
+*.mp4
+*.mov
+*.wav
+*.npz
+*.npy
+dataset/
+work/
+# downloaded detector weights (AGPL-3.0, fetched by ultralytics)
+yolo*.pt
