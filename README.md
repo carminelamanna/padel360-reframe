@@ -1,5 +1,11 @@
 # padel360-reframe
 
+<p align="center">
+  <img src="docs/demo.gif" width="720" alt="Fixed wide view of the court next to the 9:16 virtual camera following the play">
+</p>
+
+**Left:** fixed wide view of the whole court, unwrapped from the 360° file. **Right:** the 9:16 virtual camera, steered automatically from ball and player detections (no editor notes on this clip).
+
 Turns a 90-minute padel match filmed with an Insta360 X6 (360° camera) into a vertical 9:16 reel that follows the play, without manual keyframing in Insta360 Studio.
 
 The camera sits on the side fence at net height and records everything. A virtual camera is then steered offline, from ball and player detections, and only the moments worth watching are rendered.
@@ -29,7 +35,24 @@ COCO's "sports ball" class fired on static balls, yellow signs and shoes, which 
 - a 6-channel CNN (3 grey frames + colour patch, 48×48) that confirms them. It is trained on labels generated automatically from long, smooth trajectories (`build_dataset.py`, `autolabel.py`, `train_ball.py`);
 - `tracks.py`, which links detections into trajectories and drops static points and candidates on players' feet.
 
-On a held-out segment it reached precision 0.95 and recall 0.99. The weights are in `models/ball_v1.pt` (420 KB).
+The weights are in `models/ball_v1.pt` (420 KB).
+
+#### Ball detector evaluation
+
+Trained on five 90 s segments (A–E) of the 21/11/2026 match, validated on a held-out segment F of the same match. Segment F: 196,556 candidates, 1,668 balls.
+
+| Detector on segment F | Precision | Recall |
+|---|---|---|
+| Candidates only (fluo-yellow pixels moving across 3 frames) | 0.009 | 1.00 |
+| + CNN, threshold 0.5, negatives capped at 12,000 (the number logged during training) | 0.95 | 0.98 |
+| + CNN, threshold 0.5, every candidate | 0.52 | 0.98 |
+| + CNN, threshold 0.9, every candidate | 0.74 | 0.91 |
+
+- **Labels:** generated automatically from long, smooth trajectories (`autolabel.py`). Validation labels come from the same heuristic, so these numbers measure agreement with it, not with a human.
+- **Capped negatives:** the training script keeps at most 12,000 negatives per segment, including validation. That makes precision look much higher (0.95) than on the real candidate stream (0.52).
+- **After the CNN:** `tracks.py` drops detections that are static or do not belong to a trajectory, which is meant to remove many of these false positives. Precision after tracking is not measured yet.
+- **Reproduce:** `python tools/eval_ball.py seg_f.npz models/ball_v1.pt`.
+- **Next:** a hand-labeled test set from a different match.
 
 ### Director
 
@@ -72,7 +95,7 @@ Other numbers from the same match:
 
 ## Limitations
 
-- **Small test set:** one match and two camera mounts. The numbers show the method, not a benchmark.
+- **Small test set:** two matches (21/11 and 05/12/2026) with two camera mounts. The ball detector was trained on the first, the director was measured on the second. The numbers show the method, not a benchmark.
 - **What the metric misses:** it only sees what the ball detector sees. Frames where the ball is missed are not counted, and only the horizontal axis is checked.
 - **Shirt colours:** the thresholds were tuned on one match and need clearly different shirts. A player lying on the floor is often not detected, which is why the `fixed` focus exists.
 - **Exact moments:** finding the exact second of a fall or a shout is still manual. On court audio, Whisper word timestamps were unreliable, so `tools/contact_sheet.py` (frames + loudness) was faster.
